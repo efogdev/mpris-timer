@@ -1,11 +1,13 @@
 id: io.github.efogdev.mpris-timer
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 command: play-timer
 
 sdk-extensions:
+  # pinned: the golang extension only has YY.MM branches, no match for the GNOME runtime version
   - org.freedesktop.Sdk.Extension.golang
+    version: "26.08"
 
 finish-args:
   - --socket=wayland
